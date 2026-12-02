@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import tkinter as tk
-from tkinter import messagebox, ttk
-
+from tkinter import messagebox
+import ttkbootstrap as ttk
 import matplotlib.pyplot as plt
 import networkx as nx
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -11,9 +11,9 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from tsp import ALGORITHMS, selected_graph, solve
 
 
-class TSPGui(tk.Tk):
+class TSPGui(ttk.Window):
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(themename="solar")
         self.title("Caixeiro Viajante — Visualizador")
         self.geometry("1180x760")
         self.minsize(900, 620)
@@ -26,15 +26,22 @@ class TSPGui(tk.Tk):
         self._build_layout()
 
     def _build_style(self) -> None:
-        style = ttk.Style(self)
-        try:
-            style.theme_use("clam")
-        except tk.TclError:
-            pass
-        style.configure("Title.TLabel", font=("TkDefaultFont", 20, "bold"))
-        style.configure("Muted.TLabel", foreground="#64748b")
-        style.configure("Run.TButton", font=("TkDefaultFont", 11, "bold"))
+        style = self.style
 
+        style.configure(
+            "Title.TLabel",
+            font=("TkDefaultFont", 20, "bold"),
+        )
+
+        style.configure(
+            "Muted.TLabel",
+            foreground=style.colors.secondary,
+        )
+
+        style.configure(
+            "Run.TButton",
+            font=("TkDefaultFont", 11, "bold"),
+        )
     def _build_layout(self) -> None:
         header = ttk.Frame(self, padding=(22, 18, 22, 8))
         header.pack(fill="x")
